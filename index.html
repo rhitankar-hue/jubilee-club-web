@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jubilee Club · Greater Philadelphia Bengali Cultural &amp; Social Organization</title>
+  <meta name="description" content="Jubilee Club (জুবিলি ক্লাব) is a 501(c)(7) Bengali social and cultural non-profit fostering friendship, unity, and harmony across Greater Philadelphia." />
+  <meta property="og:title" content="Jubilee Club · Greater Philadelphia" />
+  <meta property="og:description" content="Saraswati Pujo, Poila Baisakh, Annual Picnic, Kali Pujo & Diwali — building friendship, unity, and cultural harmony." />
+  <meta property="og:type" content="website" />
+
+  <!-- Editorial & Bengali Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Serif+Bengali:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%238E2420'/%3E%3Cpath d='M32 13c6 10 10 16 10 22a10 10 0 0 1-20 0c0-6 4-12 10-22z' fill='%23E5B04F'/%3E%3Cpath d='M16 42c4 6 10 9 16 9s12-3 16-9c-6 2-12 3-16 3s-10-1-16-3z' fill='%23FAF6F0'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <!-- Accessible Skip Link -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Cultural Announcement Ribbon -->
+  <div class="top-ribbon" role="region" aria-label="Organization announcement">
+    <div class="container top-ribbon-inner">
+      <span class="ribbon-dot" aria-hidden="true"></span>
+      <p>
+        <strong>501(c)(7) Social Club</strong> · Serving the Bengali community of Greater Philadelphia
+        <span class="ribbon-sep" aria-hidden="true">|</span>
+        <span class="bn">শুভ স্বাগতম</span>
+      </p>
+      <a href="#payments" class="ribbon-link" data-nav="payments">Annual Dues: $25/member →</a>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" data-nav="home" aria-label="Jubilee Club Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="40" height="40" fill="none">
+            <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.5 2.5" opacity="0.55" />
+            <circle cx="24" cy="24" r="18" fill="#8E2420" />
+            <!-- Stylised lotus/diya flame -->
+            <path d="M24 9.5c4.6 7.2 7.2 11.4 7.2 15.6a7.2 7.2 0 1 1-14.4 0c0-4.2 2.6-8.4 7.2-15.6Z" fill="#E5B04F" />
+            <path d="M24 15.5c2 3.4 3.1 5.6 3.1 7.6a3.1 3.1 0 1 1-6.2 0c0-2 1.1-4.2 3.1-7.6Z" fill="#FAF6F0" />
+            <!-- Diya bowl -->
+            <path d="M12.5 29.5c2.7 5.5 7 8 11.5 8s8.8-2.5 11.5-8c-4.5 1.8-8.1 2.4-11.5 2.4s-7-.6-11.5-2.4Z" fill="#FAF6F0" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Jubilee Club</span>
+          <span class="brand-sub"><span class="bn">জুবিলি ক্লাব</span> · Greater Philadelphia</span>
+        </span>
+      </a>
+
+      <!-- Desktop Tab Navigation -->
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="#home" class="nav-link active" data-nav="home">Home</a>
+        <a href="#about" class="nav-link" data-nav="about">About Us</a>
+        <a href="#committee" class="nav-link" data-nav="committee">Committee</a>
+        <a href="#events" class="nav-link" data-nav="events">Upcoming Events</a>
+        <a href="#links" class="nav-link" data-nav="links">Helpful Links</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#payments" class="btn btn-primary btn-sm" data-nav="payments">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="5" width="20" height="14" rx="2.5"></rect>
+            <line x1="2" y1="10" x2="22" y2="10"></line>
+          </svg>
+          <span>Donate / Join</span>
+        </a>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav aria-label="Mobile navigation">
+        <a href="#home" class="mobile-nav-link active" data-nav="home">Home</a>
+        <a href="#about" class="mobile-nav-link" data-nav="about">About Us</a>
+        <a href="#committee" class="mobile-nav-link" data-nav="committee">Committee Members</a>
+        <a href="#events" class="mobile-nav-link" data-nav="events">Upcoming Events</a>
+        <a href="#links" class="mobile-nav-link" data-nav="links">Helpful Links</a>
+        <a href="#payments" class="mobile-nav-link highlight" data-nav="payments">Donate / Join</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Single-Page Tabbed Content -->
+  <main id="main-content" class="site-main">
+
+    <!-- ==================== TAB 1: HOME / LANDING PAGE ==================== -->
+    <section class="page-section active" id="section-home" data-section="home" aria-label="Home">
+      <!-- Hero Banner -->
+      <div class="hero">
+        <div class="hero-media">
+          <img src="assets/jubilee-hero.jpg" alt="Warm golden twilight celebration with traditional glowing clay diyas, marigold garlands, and white alpona floor art" class="hero-img" />
+          <div class="hero-overlay"></div>
+        </div>
+
+        <div class="container hero-layout">
+          <div class="hero-content">
+            <div class="hero-eyebrow">
+              <span class="bn">বন্ধুত্ব · ঐক্য · সম্প্রীতি</span>
+              <span aria-hidden="true">•</span>
+              <span>Greater Philadelphia</span>
+            </div>
+            <h1 class="hero-title">
+              Celebrating Bengali Heritage,<br />
+              <em>Friendship &amp; Community</em>
+            </h1>
+            <p class="hero-lead">
+              Jubilee Club is a welcoming 501(c)(7) social and cultural organization bringing together like-minded Bengali families and friends across Greater Philadelphia through cherished traditions, outdoor adventures, and warm hospitality.
+            </p>
+            <div class="hero-cta-group">
+              <a href="#events" class="btn btn-gold btn-lg" data-nav="events">
+                Explore Annual Events
+              </a>
+              <a href="#payments" class="btn btn-outline-light btn-lg" data-nav="payments">
+                Membership &amp; Payments
+              </a>
+            </div>
+            <div class="hero-stats" aria-label="Club highlights">
+              <div class="hero-stat">
+                <strong>4</strong>
+                <span>Signature Annual Events</span>
+              </div>
+              <div class="hero-stat-divider" aria-hidden="true"></div>
+              <div class="hero-stat">
+                <strong>$25</strong>
+                <span>Annual Dues / Member</span>
+              </div>
+              <div class="hero-stat-divider" aria-hidden="true"></div>
+              <div class="hero-stat">
+                <strong>501(c)(7)</strong>
+                <span>Registered Social Club</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Artistic Moving Cinema Reel Column -->
+          <aside class="hero-reel-wrap" aria-label="Jubilee Club moments film reel">
+            <div class="reel-header-tag">
+              <span class="reel-rec-dot" aria-hidden="true"></span>
+              <span>Community Reel · Estd. 2015</span>
+              <button type="button" class="reel-toggle-btn" id="reel-toggle-btn" aria-label="Pause photo reel" aria-pressed="false" title="Pause / Play reel">
+                ⏸
+              </button>
+            </div>
+            <div class="film-reel-viewport" id="film-reel-viewport">
+              <div class="film-reel-track" id="film-reel-track">
+                <!-- Populated dynamically from config.js with seamless duplicate loop -->
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Subtle decorative scalloped bottom edge -->
+        <div class="hero-wave" aria-hidden="true">
+          <svg viewBox="0 0 1440 48" preserveAspectRatio="none">
+            <path d="M0,48 L0,20 Q180,48 360,20 T720,20 T1080,20 T1440,20 L1440,48 Z" fill="#FAF6F0" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Four Signature Annual Events Strip -->
+      <section class="home-section container">
+        <div class="section-header centered">
+          <div class="ornament" aria-hidden="true">
+            <svg viewBox="0 0 120 18" width="120" height="18" fill="none">
+              <line x1="0" y1="9" x2="46" y2="9" stroke="#C88A2E" stroke-width="1" opacity="0.6" />
+              <path d="M60 2 L66 9 L60 16 L54 9 Z" fill="#8E2420" />
+              <circle cx="48" cy="9" r="2" fill="#C88A2E" />
+              <circle cx="72" cy="9" r="2" fill="#C88A2E" />
+              <line x1="74" y1="9" x2="120" y2="9" stroke="#C88A2E" stroke-width="1" opacity="0.6" />
+            </svg>
+          </div>
+          <span class="kicker">Our Cultural Calendar</span>
+          <h2>Four Signature Events Every Year</h2>
+          <p class="section-subtitle">
+            From welcoming the Bengali New Year in spring to lighting clay diyas on Kali Pujo night, our year revolves around shared joy, food, music, and togetherness.
+          </p>
+        </div>
+
+        <div class="signature-grid" id="home-signature-grid">
+          <!-- Populated dynamically from config.js -->
+        </div>
+
+        <div class="center-action">
+          <a href="#events" class="btn btn-outline" data-nav="events">View Full Calendar &amp; RSVP →</a>
+        </div>
+      </section>
+
+      <!-- Mission & Values Feature Split -->
+      <section class="band-warm">
+        <div class="container split-feature">
+          <div class="split-copy">
+            <span class="kicker">Why Jubilee Club</span>
+            <h2>A Home Away from Home for Shared Traditions</h2>
+            <p>
+              Built on mutual respect and warm camaraderie, Jubilee Club offers a space where newcomers and longtime Greater Philadelphia residents alike can form lasting friendships, raise children close to Bengali heritage, and enjoy thoughtfully curated social, cultural, and sporting events.
+            </p>
+            <ul class="check-list">
+              <li>Free admission to the Annual Club Picnic for registered members</li>
+              <li>Discounted rates and priority booking on signature festivals</li>
+              <li>Exclusive member access to our occasional camping &amp; glamping retreat</li>
+              <li>Transparent, volunteer-led board and Pujo sub-committee</li>
+            </ul>
+            <div class="btn-row">
+              <a href="#about" class="btn btn-primary" data-nav="about">Read Our Story</a>
+              <a href="#committee" class="btn btn-outline" data-nav="committee">Meet the Committee</a>
+            </div>
+          </div>
+
+          <div class="split-card">
+            <div class="alpona-card-accent" aria-hidden="true"></div>
+            <span class="kicker">Quick Membership &amp; Pay</span>
+            <h3>Support or Join in Seconds</h3>
+            <p>
+              Pay annual membership dues, register your family for upcoming events, or send a voluntary contribution using Zelle (zero fees), card, or PayPal.
+            </p>
+            <div class="quick-pay-preview">
+              <div class="qp-row">
+                <span>Preferred (Zero Fee)</span>
+                <strong>Zelle · JubileeClubPhila@gmail.com</strong>
+              </div>
+              <div class="qp-row">
+                <span>Individual Membership</span>
+                <strong>$25 / year</strong>
+              </div>
+              <div class="qp-row">
+                <span>Family of 4 Membership</span>
+                <strong>$100 / year</strong>
+              </div>
+            </div>
+            <div class="qp-actions">
+              <a href="#payments" class="btn btn-gold btn-block" data-nav="payments">Open Payment Center</a>
+              <button type="button" class="btn btn-ghost btn-block" data-copy="JubileeClubPhila@gmail.com">
+                Copy Zelle Email
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Community Quick Access Tiles -->
+      <section class="home-section container">
+        <div class="section-header centered">
+          <span class="kicker">Explore</span>
+          <h2>Everything Your Family Needs in One Place</h2>
+        </div>
+        <div class="access-grid">
+          <a href="#about" class="access-card" data-nav="about">
+            <div class="access-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <h3>About &amp; Mission</h3>
+            <p>Our 501(c)(7) charter, membership benefits, FAQs, and contact form.</p>
+            <span class="card-link">Learn more →</span>
+          </a>
+          <a href="#committee" class="access-card" data-nav="committee">
+            <div class="access-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>Committee &amp; Board</h3>
+            <p>Meet the dedicated volunteers guiding our club and Pujo sub-committee.</p>
+            <span class="card-link">View directory →</span>
+          </a>
+          <a href="#links" class="access-card" data-nav="links">
+            <div class="access-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
+            <h3>Helpful Bengali Links</h3>
+            <p>Calendars, heritage archives, language tools, Philly parks, and consular info.</p>
+            <span class="card-link">Browse resources →</span>
+          </a>
+          <a href="#payments" class="access-card" data-nav="payments">
+            <div class="access-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <h3>Pay &amp; Support</h3>
+            <p>Send dues, event fees, or contributions via Zelle, Card/Stripe, or PayPal.</p>
+            <span class="card-link">Open payments →</span>
+          </a>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== TAB 2: ABOUT US ==================== -->
+    <section class="page-section" id="section-about" data-section="about" aria-label="About Us">
+      <div class="page-banner">
+        <div class="container">
+          <span class="kicker light">Our Story &amp; Charter</span>
+          <h1>About Jubilee Club</h1>
+          <p class="page-banner-sub">
+            Fostering friendship, unity, and cultural harmony in the Greater Philadelphia Bengali community.
+          </p>
+        </div>
+      </div>
+
+      <div class="container page-body">
+        <div class="about-pillars">
+          <article class="pillar-card">
+            <span class="pillar-num">01</span>
+            <h2>Our Vision</h2>
+            <p>
+              To provide a welcoming platform for like-minded members who enjoy participating in social, cultural, and sporting activities together—fostering an atmosphere of mutual respect, warmth, and belonging.
+            </p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-num">02</span>
+            <h2>Our Mission</h2>
+            <p>
+              To cultivate genuine friendships, strengthen social bonds among members and guests, preserve cherished Bengali traditions, and organize unique, accessible events for individuals and families year-round.
+            </p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-num">03</span>
+            <h2>501(c)(7) Charter</h2>
+            <p>
+              Jubilee Club operates as a regional, limited-membership non-profit social club recognized under IRS Section 501(c)(7). Club governance is stewarded by our volunteer Board, Executive Committee, and Pujo Sub-Committee.
+            </p>
+          </article>
+        </div>
+
+        <!-- Membership Benefits Card -->
+        <div class="membership-showcase">
+          <div class="membership-info">
+            <span class="kicker">Membership</span>
+            <h2>Become a Jubilee Club Member</h2>
+            <p>
+              General membership is open to individuals and families residing in the Greater Philadelphia region. Dues directly support venue bookings, cultural programming, community hospitality, and shared recreational outings.
+            </p>
+            <div class="benefit-grid">
+              <div class="benefit-item">
+                <strong>Free Annual Picnic</strong>
+                <span>Complimentary entry for every registered member.</span>
+              </div>
+              <div class="benefit-item">
+                <strong>Member Event Pricing</strong>
+                <span>Reduced rates on Poila Baisakh and Kali Pujo celebrations.</span>
+              </div>
+              <div class="benefit-item">
+                <strong>Exclusive Trips</strong>
+                <span>Priority access to our Camping/Glamping &amp; Poconos outings.</span>
+              </div>
+              <div class="benefit-item">
+                <strong>Community Voice</strong>
+                <span>Shape upcoming events, volunteer teams, and traditions.</span>
+              </div>
+            </div>
+          </div>
+          <div class="membership-tier-card">
+            <div class="tier-badge">Annual Dues</div>
+            <div class="tier-price">$25 <span>/ member / year</span></div>
+            <ul class="tier-list">
+              <li>1 Member — $25 / year</li>
+              <li>2 Members — $50 / year</li>
+              <li>3 Members — $75 / year</li>
+              <li>4 Members — $100 / year</li>
+            </ul>
+            <a href="#payments" class="btn btn-gold btn-block" data-nav="payments" data-preset-purpose="membership">
+              Pay Membership Dues
+            </a>
+            <p class="tier-note">Zero-fee Zelle or Card/Stripe checkout available.</p>
+          </div>
+        </div>
+
+        <!-- FAQ Accordion -->
+        <div class="about-grid-bottom">
+          <div class="faq-block">
+            <span class="kicker">Common Questions</span>
+            <h2>Frequently Asked Questions</h2>
+            <div class="accordion" id="faq-accordion">
+              <!-- Populated dynamically from config.js -->
+            </div>
+          </div>
+
+          <!-- Contact Us Form -->
+          <div class="contact-card">
+            <span class="kicker">Get in Touch</span>
+            <h2>Contact the Committee</h2>
+            <p class="contact-intro">
+              Questions about membership, upcoming events, volunteering, or sponsorship? Drop us a note and we'll open a ready-to-send email directly to <a href="mailto:jubileeclubphila@gmail.com">jubileeclubphila@gmail.com</a>.
+            </p>
+            <form id="contact-form" class="form-stack">
+              <div class="form-row">
+                <label class="field">
+                  <span>Your Name</span>
+                  <input type="text" id="contact-name" name="name" placeholder="Full name" required />
+                </label>
+                <label class="field">
+                  <span>Email Address</span>
+                  <input type="email" id="contact-email" name="email" placeholder="you@example.com" required />
+                </label>
+              </div>
+              <label class="field">
+                <span>Topic</span>
+                <select id="contact-topic" name="topic">
+                  <option value="Membership Inquiry">Membership Inquiry</option>
+                  <option value="Event Registration / RSVP">Event Registration / RSVP</option>
+                  <option value="Zelle / Payment Confirmation">Zelle / Payment Confirmation</option>
+                  <option value="Volunteering / Cultural Program">Volunteering / Cultural Program</option>
+                  <option value="General Question">General Question</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Message</span>
+                <textarea id="contact-message" name="message" rows="4" placeholder="How can we help?" required></textarea>
+              </label>
+              <button type="submit" class="btn btn-primary btn-block">Prepare Email to Committee</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: COMMITTEE MEMBERS ==================== -->
+    <section class="page-section" id="section-committee" data-section="committee" aria-label="Committee Members">
+      <div class="page-banner">
+        <div class="container">
+          <span class="kicker light">Leadership &amp; Volunteers</span>
+          <h1>Committee &amp; Board Members</h1>
+          <p class="page-banner-sub">
+            Meet the dedicated volunteers who bring Jubilee Club's cultural festivals, picnics, and community gatherings to life.
+          </p>
+        </div>
+      </div>
+
+      <div class="container page-body">
+        <div class="filter-bar" role="tablist" aria-label="Filter committee by group" id="committee-filters">
+          <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true">All Leadership</button>
+          <button type="button" class="filter-pill" data-filter="Board" role="tab" aria-selected="false">Board</button>
+          <button type="button" class="filter-pill" data-filter="Committee" role="tab" aria-selected="false">Committee Members</button>
+          <button type="button" class="filter-pill" data-filter="Pujo Sub-Committee" role="tab" aria-selected="false">Pujo Sub-Committee</button>
+        </div>
+
+        <div class="committee-grid" id="committee-grid">
+          <!-- Populated dynamically from config.js -->
+        </div>
+
+        <div class="volunteer-callout">
+          <div class="callout-text">
+            <span class="kicker">Join the Effort</span>
+            <h3>Interested in Volunteering or Performing?</h3>
+            <p>
+              Our events thrive because community members step forward to share music, dance, cooking, photography, and event coordination. We'd love to hear from you.
+            </p>
+          </div>
+          <div class="callout-actions">
+            <a href="#about" class="btn btn-primary" data-nav="about" data-scroll-contact="true">Contact Committee</a>
+            <a href="mailto:jubileeclubphila@gmail.com?subject=Volunteering%20with%20Jubilee%20Club" class="btn btn-outline">Email Directly</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: UPCOMING EVENTS ==================== -->
+    <section class="page-section" id="section-events" data-section="events" aria-label="Upcoming Events">
+      <div class="page-banner">
+        <div class="container">
+          <span class="kicker light">Annual Gatherings</span>
+          <h1>Upcoming Events &amp; Calendar</h1>
+          <p class="page-banner-sub">
+            Our signature Bengali celebrations and seasonal outdoor gatherings across Greater Philadelphia. Dates and venues are updated in <code>config.js</code> as each season approaches.
+          </p>
+        </div>
+      </div>
+
+      <div class="container page-body">
+        <div class="events-toolbar">
+          <div class="filter-bar" role="tablist" aria-label="Filter events by category" id="event-filters">
+            <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true">All Events</button>
+            <button type="button" class="filter-pill" data-filter="signature" role="tab" aria-selected="false">Signature Annual</button>
+            <button type="button" class="filter-pill" data-filter="exclusive" role="tab" aria-selected="false">Member Exclusive</button>
+            <button type="button" class="filter-pill" data-filter="seasonal" role="tab" aria-selected="false">Seasonal</button>
+          </div>
+          <a href="#payments" class="btn btn-gold btn-sm" data-nav="payments" data-preset-purpose="event">
+            Register / Pay for an Event
+          </a>
+        </div>
+
+        <div class="events-grid" id="events-grid">
+          <!-- Populated dynamically from config.js -->
+        </div>
+
+        <div class="info-banner">
+          <div class="info-banner-icon" aria-hidden="true">i</div>
+          <div>
+            <strong>Registering for Kali Pujo, Poila Baisakh, or Picnic?</strong>
+            <p>
+              Click <strong>"RSVP &amp; Pay"</strong> on any event card to jump straight to our Payment Center with your event pre-selected, automatic meal preference memo builder (Adults, Kids, Veg count), and instant Zelle / Card instructions.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: HELPFUL LINKS ==================== -->
+    <section class="page-section" id="section-links" data-section="links" aria-label="Helpful Links">
+      <div class="page-banner">
+        <div class="container">
+          <span class="kicker light">Community Directory</span>
+          <h1>Helpful Bengali &amp; Local Links</h1>
+          <p class="page-banner-sub">
+            Curated cultural archives, Bengali calendar tools, language resources, Greater Philadelphia outdoor links, and essential community services.
+          </p>
+        </div>
+      </div>
+
+      <div class="container page-body">
+        <div class="links-toolbar">
+          <div class="filter-bar" role="tablist" aria-label="Filter helpful links" id="link-filters">
+            <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true">All Resources</button>
+            <button type="button" class="filter-pill" data-filter="Club" role="tab" aria-selected="false">Club</button>
+            <button type="button" class="filter-pill" data-filter="Heritage" role="tab" aria-selected="false">Heritage</button>
+            <button type="button" class="filter-pill" data-filter="Language" role="tab" aria-selected="false">Language</button>
+            <button type="button" class="filter-pill" data-filter="Philadelphia" role="tab" aria-selected="false">Philadelphia</button>
+            <button type="button" class="filter-pill" data-filter="Community" role="tab" aria-selected="false">Community</button>
+          </div>
+          <label class="search-box" aria-label="Search helpful links">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="links-search" placeholder="Search links (e.g. calendar, Tagore, parks)..." />
+          </label>
+        </div>
+
+        <div class="links-grid" id="links-grid">
+          <!-- Populated dynamically from config.js -->
+        </div>
+
+        <div class="links-empty" id="links-empty" hidden>
+          <p>No resources match your search. Try another keyword or clear your filter.</p>
+          <button type="button" class="btn btn-outline btn-sm" id="links-reset">Show All Links</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: PAYMENT & MEMBERSHIP CENTER ==================== -->
+    <section class="page-section" id="section-payments" data-section="payments" aria-label="Payments, Dues and Giving">
+      <div class="page-banner payment-banner">
+        <div class="container">
+          <span class="kicker light">Membership, Event Fees &amp; Contributions</span>
+          <h1>Donate / Join Jubilee Club</h1>
+          <p class="page-banner-sub">
+            Simple, transparent ways to pay annual membership dues, register for events, or support club activities—with zero-fee Zelle ready right now and plug-and-play Stripe / PayPal hooks.
+          </p>
+        </div>
+      </div>
+
+      <div class="container page-body">
+        <div class="payment-layout">
+          <!-- Left Column: Interactive Builder -->
+          <div class="pay-card pay-builder">
+            <div class="step-label">Step 1 · What is this payment for?</div>
+            <div class="purpose-tabs" role="tablist" aria-label="Payment purpose">
+              <button type="button" class="purpose-tab active" data-purpose="membership" role="tab" aria-selected="true">
+                <strong>Membership Dues</strong>
+                <span>$25 / member / year</span>
+              </button>
+              <button type="button" class="purpose-tab" data-purpose="event" role="tab" aria-selected="false">
+                <strong>Event Registration</strong>
+                <span>RSVP &amp; meal note</span>
+              </button>
+              <button type="button" class="purpose-tab" data-purpose="contribution" role="tab" aria-selected="false">
+                <strong>Club Contribution</strong>
+                <span>Any amount</span>
+              </button>
+            </div>
+
+            <!-- Purpose Panel: Membership -->
+            <div class="purpose-panel active" id="panel-membership">
+              <div class="member-counter-row">
+                <div>
+                  <label class="field-label-strong" for="member-count">Number of Members</label>
+                  <p class="muted-small">$25 per member per year · includes Annual Picnic &amp; member pricing.</p>
+                </div>
+                <div class="stepper" aria-label="Member quantity selector">
+                  <button type="button" class="stepper-btn" id="member-dec" aria-label="Decrease members">−</button>
+                  <input type="number" id="member-count" min="1" max="10" value="1" readonly aria-label="Member count" />
+                  <button type="button" class="stepper-btn" id="member-inc" aria-label="Increase members">+</button>
+                </div>
+              </div>
+              <div id="member-names-container" class="member-names-grid">
+                <!-- Dynamic name fields -->
+              </div>
+              <label class="field">
+                <span>Contact Email (for confirmation)</span>
+                <input type="email" id="payer-email-membership" placeholder="you@example.com" />
+              </label>
+            </div>
+
+            <!-- Purpose Panel: Event Registration -->
+            <div class="purpose-panel" id="panel-event" hidden>
+              <label class="field">
+                <span>Select Event</span>
+                <select id="event-select">
+                  <!-- Populated dynamically from config.js -->
+                </select>
+              </label>
+              <div class="form-row three-col">
+                <label class="field">
+                  <span>Adults</span>
+                  <input type="number" id="evt-adults" min="1" max="20" value="2" />
+                </label>
+                <label class="field">
+                  <span>Kids</span>
+                  <input type="number" id="evt-kids" min="0" max="20" value="0" />
+                </label>
+                <label class="field">
+                  <span>Vegetarian Meals</span>
+                  <input type="number" id="evt-veg" min="0" max="40" value="0" />
+                </label>
+              </div>
+              <div class="form-row">
+                <label class="field">
+                  <span>Attendee / Family Name</span>
+                  <input type="text" id="evt-name" placeholder="Full name" />
+                </label>
+                <label class="field">
+                  <span>Email Address</span>
+                  <input type="email" id="evt-email" placeholder="you@example.com" />
+                </label>
+              </div>
+              <p class="estimate-hint" id="event-pricing-note">
+                Estimated rates shown for frontend planning; confirm official seasonal ticket prices on the club announcement before sending Zelle.
+              </p>
+            </div>
+
+            <!-- Purpose Panel: Contribution -->
+            <div class="purpose-panel" id="panel-contribution" hidden>
+              <div class="amount-chips" role="group" aria-label="Preset contribution amounts">
+                <button type="button" class="chip" data-amount="25">$25</button>
+                <button type="button" class="chip active" data-amount="50">$50</button>
+                <button type="button" class="chip" data-amount="100">$100</button>
+                <button type="button" class="chip" data-amount="250">$250</button>
+              </div>
+              <div class="form-row">
+                <label class="field">
+                  <span>Custom Amount (USD)</span>
+                  <input type="number" id="custom-amount" min="1" max="10000" step="1" value="50" />
+                </label>
+                <label class="field">
+                  <span>Designation (Optional)</span>
+                  <select id="contrib-designation">
+                    <option value="General Club Fund">General Club Fund</option>
+                    <option value="Kali Pujo & Diwali Sponsorship">Kali Pujo &amp; Diwali Sponsorship</option>
+                    <option value="Poila Baisakh Cultural Program">Poila Baisakh Cultural Program</option>
+                    <option value="Annual Picnic & Kids Activities">Annual Picnic &amp; Kids Activities</option>
+                  </select>
+                </label>
+              </div>
+              <div class="form-row">
+                <label class="field">
+                  <span>Your Name</span>
+                  <input type="text" id="contrib-name" placeholder="Full name" />
+                </label>
+                <label class="field">
+                  <span>Email Address</span>
+                  <input type="email" id="contrib-email" placeholder="you@example.com" />
+                </label>
+              </div>
+            </div>
+
+            <hr class="pay-divider" />
+
+            <!-- Step 2: Payment Rail Selector -->
+            <div class="step-label">Step 2 · Choose how to send money</div>
+            <div class="rail-tabs" role="tablist" aria-label="Payment method">
+              <button type="button" class="rail-tab active" data-rail="zelle" role="tab" aria-selected="true">
+                <span class="rail-badge">0% Fee · Preferred</span>
+                <strong>Zelle</strong>
+              </button>
+              <button type="button" class="rail-tab" data-rail="stripe" role="tab" aria-selected="false">
+                <span class="rail-badge muted">Card / Apple Pay</span>
+                <strong>Stripe Checkout</strong>
+              </button>
+              <button type="button" class="rail-tab" data-rail="other" role="tab" aria-selected="false">
+                <span class="rail-badge muted">Alt Methods</span>
+                <strong>PayPal / Check</strong>
+              </button>
+            </div>
+
+            <!-- Rail Panel: Zelle -->
+            <div class="rail-panel active" id="rail-zelle">
+              <div class="zelle-box">
+                <div class="zelle-header">
+                  <div>
+                    <span class="zelle-tag">Direct Bank Transfer · Zero Fees</span>
+                    <h3>Send via Zelle</h3>
+                  </div>
+                  <div class="zelle-mark" aria-hidden="true">Zelle</div>
+                </div>
+                <p class="zelle-desc">
+                  Open your banking app's Zelle feature and send the total shown on the right to:
+                </p>
+                <div class="copy-field">
+                  <div>
+                    <span class="copy-label">Recipient Email</span>
+                    <strong id="zelle-email-display">JubileeClubPhila@gmail.com</strong>
+                  </div>
+                  <button type="button" class="btn btn-primary btn-sm" data-copy="JubileeClubPhila@gmail.com">
+                    Copy Email
+                  </button>
+                </div>
+
+                <div class="copy-field memo">
+                  <div>
+                    <span class="copy-label">Auto-Generated Memo (Paste in Zelle Note Box)</span>
+                    <code id="zelle-memo-display">Membership | 1 Member</code>
+                  </div>
+                  <button type="button" class="btn btn-outline btn-sm" id="copy-memo-btn">
+                    Copy Memo
+                  </button>
+                </div>
+
+                <div id="zelle-qr-slot" class="zelle-qr-note">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                    <path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3"></path>
+                  </svg>
+                  <span>
+                    <strong>Treasurer Tip:</strong> Export your official Zelle QR PNG from the club's bank app, save it as <code>assets/zelle-qr.png</code>, and add the path in <code>config.js</code> to display it automatically right here.
+                  </span>
+                </div>
+
+                <div class="zelle-actions">
+                  <button type="button" class="btn btn-gold" id="zelle-confirm-btn">
+                    I've Sent Zelle — Create Receipt
+                  </button>
+                  <button type="button" class="btn btn-outline" id="zelle-email-btn">
+                    Email Treasurer Confirmation
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Rail Panel: Stripe Card Checkout -->
+            <div class="rail-panel" id="rail-stripe" hidden>
+              <div class="stripe-box">
+                <div class="stripe-status-row">
+                  <span class="status-pill" id="stripe-mode-pill">Preview Mode · Connect Live Link in config.js</span>
+                  <div class="card-brands" aria-label="Accepted payment methods">
+                    <span>Visa</span><span>Mastercard</span><span>Amex</span><span>Apple Pay</span>
+                  </div>
+                </div>
+                <p class="stripe-desc">
+                  For PCI compliance and zero card-data risk, card and wallet payments route through <strong>Stripe Checkout</strong>. Paste your real Stripe Payment Links into <code>config.js</code> to go live instantly.
+                </p>
+
+                <label class="toggle-row">
+                  <input type="checkbox" id="cover-fees-toggle" />
+                  <span>
+                    <strong>Add processing fee (+<span id="fee-estimate-text">$0.00</span>)</strong>
+                    <small>Optionally cover Stripe's 2.9% + $0.30 fee so 100% reaches Jubilee Club.</small>
+                  </span>
+                </label>
+
+                <button type="button" class="btn btn-primary btn-lg btn-block" id="stripe-pay-btn">
+                  Continue to Secure Card Checkout · <span id="stripe-btn-total">$25.00</span>
+                </button>
+                <p class="security-note">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  Hosted by Stripe when configured. This static frontend never collects or stores raw card numbers.
+                </p>
+              </div>
+            </div>
+
+            <!-- Rail Panel: PayPal / Venmo / Check -->
+            <div class="rail-panel" id="rail-other" hidden>
+              <div class="other-rails-grid">
+                <div class="alt-rail-card">
+                  <h4>PayPal</h4>
+                  <p>Convenient option for credit cards or PayPal balance transfers.</p>
+                  <button type="button" class="btn btn-outline btn-sm btn-block" id="paypal-btn">
+                    Configure in config.js
+                  </button>
+                </div>
+                <div class="alt-rail-card">
+                  <h4>Venmo</h4>
+                  <p>Fast mobile-to-mobile sending for club events and picnics.</p>
+                  <button type="button" class="btn btn-outline btn-sm btn-block" id="venmo-btn">
+                    Configure in config.js
+                  </button>
+                </div>
+              </div>
+              <div class="check-box">
+                <h4>Pay by Personal Check</h4>
+                <p>
+                  Make checks payable to <strong>Jubilee Club</strong>. Please email <a href="mailto:jubileeclubphila@gmail.com?subject=Check%20Payment%20Instructions">jubileeclubphila@gmail.com</a> to receive the treasurer's current mailing address or arrange event-day drop-off.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Live Summary & 501(c)(7) Notice -->
+          <aside class="pay-sidebar">
+            <div class="summary-card">
+              <span class="kicker">Payment Summary</span>
+              <h3 id="summary-title">Annual Membership Dues</h3>
+              <div class="summary-lines" id="summary-lines">
+                <!-- Dynamic breakdown -->
+              </div>
+              <div class="summary-total-row">
+                <span>Total Amount</span>
+                <strong id="summary-total">$25.00</strong>
+              </div>
+              <div class="summary-memo-preview">
+                <span class="copy-label">Reference Memo</span>
+                <p id="summary-memo-text">Membership | 1 Member</p>
+              </div>
+            </div>
+
+            <div class="compliance-card">
+              <h4>501(c)(7) Important Notice</h4>
+              <p>
+                Jubilee Club is registered with the IRS as a <strong>501(c)(7) tax-exempt social club</strong> (not a 501(c)(3) charity). Accordingly, annual dues, event tickets, and voluntary contributions are generally <strong>not tax-deductible</strong> as charitable donations.
+              </p>
+            </div>
+
+            <details class="setup-accordion">
+              <summary>Treasurer Setup Guide (Go Live in 5 Min)</summary>
+              <ol>
+                <li>Open <code>config.js</code> in any text editor.</li>
+                <li>Create free <strong>Stripe Payment Links</strong> (for 1–4 members, event tickets, &amp; open-amount gifts) and paste the URLs into <code>payments.stripe</code>.</li>
+                <li>Optionally add your <strong>PayPal.me</strong> URL, <strong>Venmo</strong> handle, and bank-exported <strong>Zelle QR PNG</strong>.</li>
+                <li>Update seasonal event dates, venues, and ticket prices in <code>config.js</code> before each celebration.</li>
+              </ol>
+            </details>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <svg viewBox="0 0 48 48" width="34" height="34" fill="none" aria-hidden="true">
+            <circle cx="24" cy="24" r="20" fill="#8E2420" />
+            <path d="M24 10c4.3 6.8 6.8 10.8 6.8 14.8a6.8 6.8 0 1 1-13.6 0c0-4 2.5-8 6.8-14.8Z" fill="#E5B04F" />
+            <path d="M13 29.5c2.6 5.1 6.7 7.5 11 7.5s8.4-2.4 11-7.5c-4.2 1.7-7.7 2.2-11 2.2s-6.8-.5-11-2.2Z" fill="#FAF6F0" />
+          </svg>
+          <div>
+            <strong>Jubilee Club</strong>
+            <span class="bn">জুবিলি ক্লাব</span>
+          </div>
+        </div>
+        <p>
+          A 501(c)(7) Bengali social and cultural organization building friendship, unity, and harmony across the Greater Philadelphia area.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#home" data-nav="home">Home</a></li>
+          <li><a href="#about" data-nav="about">About Us &amp; FAQ</a></li>
+          <li><a href="#committee" data-nav="committee">Committee Members</a></li>
+          <li><a href="#events" data-nav="events">Upcoming Events</a></li>
+          <li><a href="#links" data-nav="links">Helpful Bengali Links</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Participate</h4>
+        <ul>
+          <li><a href="#payments" data-nav="payments" data-preset-purpose="membership">Pay Annual Dues ($25)</a></li>
+          <li><a href="#payments" data-nav="payments" data-preset-purpose="event">Event Registration</a></li>
+          <li><a href="#payments" data-nav="payments" data-preset-purpose="contribution">Support the Club</a></li>
+          <li><a href="https://jubileeclub.org/" target="_blank" rel="noopener noreferrer">Official Website ↗</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact &amp; Zelle</h4>
+        <p class="footer-contact-item">
+          <a href="mailto:jubileeclubphila@gmail.com">jubileeclubphila@gmail.com</a>
+        </p>
+        <p class="footer-contact-item muted">Greater Philadelphia Area, PA</p>
+        <p class="footer-contact-item">
+          <a href="https://www.facebook.com/search/top?q=Jubilee%20Club%20Philadelphia" target="_blank" rel="noopener noreferrer" class="social-pill">
+            Find Us on Facebook ↗
+          </a>
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>© <span id="current-year"></span> Jubilee Club · Greater Philadelphia</span>
+        <span>IRS 501(c)(7) Tax-Exempt Social Club</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Event Detail Modal -->
+  <div class="modal-backdrop" id="event-modal" hidden role="dialog" aria-modal="true" aria-labelledby="event-modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close modal">×</button>
+      <div class="modal-image-wrap">
+        <img id="event-modal-img" src="" alt="" />
+        <span class="modal-badge" id="event-modal-badge"></span>
+      </div>
+      <div class="modal-body">
+        <span class="kicker" id="event-modal-subtitle"></span>
+        <h2 id="event-modal-title"></h2>
+        <div class="modal-meta" id="event-modal-meta"></div>
+        <p id="event-modal-summary"></p>
+        <ul class="check-list compact" id="event-modal-highlights"></ul>
+        <p class="modal-member-note" id="event-modal-note"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-gold" id="event-modal-rsvp">RSVP &amp; Open Payment Center</button>
+          <button type="button" class="btn btn-outline" data-close-modal>Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation / Receipt Modal -->
+  <div class="modal-backdrop" id="receipt-modal" hidden role="dialog" aria-modal="true" aria-labelledby="receipt-modal-title">
+    <div class="modal-card receipt-card">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close receipt">×</button>
+      <div class="receipt-body">
+        <div class="receipt-check" aria-hidden="true">✓</div>
+        <span class="kicker" id="receipt-mode-label">Confirmation Summary</span>
+        <h2 id="receipt-modal-title">Payment Summary Ready</h2>
+        <p class="receipt-subtitle" id="receipt-subtitle"></p>
+        <div class="receipt-details" id="receipt-details"></div>
+        <div class="receipt-actions">
+          <button type="button" class="btn btn-primary" id="receipt-email-btn">Email Treasurer Copy</button>
+          <button type="button" class="btn btn-outline" id="receipt-print-btn">Print Receipt</button>
+          <button type="button" class="btn btn-ghost" data-close-modal>Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo Reel Lightbox Modal -->
+  <div class="modal-backdrop" id="reel-lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="reel-lightbox-caption">
+    <div class="modal-card lightbox-card">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close photo">×</button>
+      <img id="reel-lightbox-img" src="" alt="" />
+      <div class="lightbox-footer">
+        <span class="lightbox-frame" id="reel-lightbox-frame"></span>
+        <span id="reel-lightbox-caption"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
