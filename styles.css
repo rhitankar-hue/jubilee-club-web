@@ -3085,3 +3085,111 @@ h1, h2, h3 {
     font-size: 0.72rem;
   }
 }
+
+/* ==================== TRENDING IDEAS SECTION ==================== */
+.trending-sections {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.trending-group-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.trending-group-header h2 {
+  font-size: clamp(1.55rem, 2.5vw, 2rem);
+  margin: 0;
+  color: var(--ink);
+}
+
+.trending-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  background: var(--crimson-soft);
+  padding: 0.24rem 0.65rem;
+  border-radius: var(--radius-pill);
+}
+
+.trending-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.25rem;
+}
+
+.trending-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.trending-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(142, 36, 32, 0.35);
+  box-shadow: var(--shadow-md);
+}
+
+.trending-meta-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.trending-channel {
+  color: var(--crimson);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.trending-duration {
+  color: var(--ink-muted);
+  background: var(--bg-warm);
+  padding: 0.16rem 0.5rem;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.trending-card h3 {
+  font-size: 1.35rem;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.trending-summary {
+  margin: 0;
+  font-size: 0.89rem;
+  color: var(--ink-secondary);
+  flex: 1;
+}
+
+.trending-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.trending-date {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
