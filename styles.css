@@ -3193,3 +3193,214 @@ h1, h2, h3 {
   font-size: 0.78rem;
   color: var(--ink-muted);
 }
+
+/* ==================== HELPFUL LINKS + RIGHT TRENDING PANEL ==================== */
+.links-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.9fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.trending-side-panel {
+  background: linear-gradient(165deg, #2A1916 0%, #3E1D1B 55%, #1E1412 100%);
+  color: #FAF3E8;
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  border: 1px solid rgba(229, 176, 79, 0.36);
+  box-shadow: var(--shadow-lg);
+  position: sticky;
+  top: calc(var(--header-height) + 1rem);
+}
+
+.trending-panel-header h2 {
+  color: #FFFBF4;
+  font-size: 2rem;
+  margin: 0.15rem 0 0.35rem;
+}
+
+.trending-panel-header p {
+  margin: 0 0 1.1rem;
+  font-size: 0.85rem;
+  color: rgba(250, 243, 232, 0.78);
+}
+
+.trending-panel-header code {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--gold-bright);
+}
+
+.video-player-box {
+  background: #140C0A;
+  border: 1px solid rgba(229, 176, 79, 0.32);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-bottom: 1.1rem;
+}
+
+.video-player-wrap {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  background: #0A0605;
+}
+
+.video-player-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-now-playing {
+  padding: 0.75rem 0.9rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.video-np-label {
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--gold-bright);
+}
+
+.video-now-playing strong {
+  font-size: 0.93rem;
+  color: #FFFBF4;
+  line-height: 1.3;
+}
+
+.video-np-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.76rem;
+  color: rgba(250, 243, 232, 0.72);
+  flex-wrap: wrap;
+}
+
+.video-ext-link {
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+
+.video-ext-link:hover {
+  color: #fff;
+}
+
+.trending-panel-filters {
+  margin-bottom: 0.95rem;
+  gap: 0.38rem;
+}
+
+.trending-panel-filters .filter-pill {
+  padding: 0.35rem 0.72rem;
+  font-size: 0.76rem;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: rgba(250, 243, 232, 0.88);
+}
+
+.trending-panel-filters .filter-pill.active {
+  background: var(--gold);
+  border-color: var(--gold-bright);
+  color: #1F150B;
+}
+
+.trending-panel-list {
+  display: grid;
+  gap: 0.65rem;
+  max-height: 460px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.trending-mini-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 0.95rem;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.trending-mini-card:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(229, 176, 79, 0.5);
+  transform: translateX(2px);
+}
+
+.trending-mini-card.active {
+  background: rgba(200, 138, 46, 0.2);
+  border-color: var(--gold-bright);
+}
+
+.trending-panel-cat {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gold-bright);
+}
+
+.trending-panel-dur {
+  font-size: 0.7rem;
+  color: rgba(250, 243, 232, 0.72);
+}
+
+.trending-mini-card h3 {
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #FFFBF4;
+  margin: 0.28rem 0;
+  line-height: 1.3;
+}
+
+.trending-mini-card p {
+  font-size: 0.79rem;
+  color: rgba(250, 243, 232, 0.76);
+  margin: 0 0 0.5rem;
+  line-height: 1.4;
+}
+
+.trending-mini-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  color: rgba(250, 243, 232, 0.66);
+}
+
+.trending-play-pill {
+  font-weight: 700;
+  color: #1F150B;
+  background: var(--gold-bright);
+  padding: 0.14rem 0.52rem;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.trending-panel-error {
+  font-size: 0.85rem;
+  color: rgba(250, 243, 232, 0.8);
+}
+
+@media (max-width: 1024px) {
+  .links-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .trending-side-panel {
+    position: static;
+  }
+
+  .trending-panel-list {
+    max-height: none;
+  }
+}
