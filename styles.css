@@ -3031,3 +3031,57 @@ h1, h2, h3 {
     height: 42px;
   }
 }
+
+/* ==================== MOBILE-FRIENDLY SCROLLABLE REEL ==================== */
+.film-reel-viewport {
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overscroll-behavior: contain;
+}
+
+.film-reel-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.film-reel-track {
+  animation: none !important;
+}
+
+@media (max-width: 980px) {
+  .film-reel-viewport {
+    overflow-x: auto;
+    overflow-y: hidden;
+    touch-action: pan-x;
+  }
+
+  .film-reel-track {
+    animation: none !important;
+  }
+
+  .film-frame {
+    width: min(72vw, 260px);
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-layout {
+    gap: 1.25rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2.15rem, 8.5vw, 2.75rem);
+  }
+
+  .hero-cta-group .btn {
+    width: 100%;
+  }
+
+  .reel-toggle-btn {
+    width: 28px;
+    height: 28px;
+    font-size: 0.72rem;
+  }
+}
