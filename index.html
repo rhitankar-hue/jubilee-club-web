@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Serif+Bengali:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261229b" />
+  <link rel="stylesheet" href="styles.css?v=20261229c" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%238E2420'/%3E%3Cpath d='M32 13c6 10 10 16 10 22a10 10 0 0 1-20 0c0-6 4-12 10-22z' fill='%23E5B04F'/%3E%3Cpath d='M16 42c4 6 10 9 16 9s12-3 16-9c-6 2-12 3-16 3s-10-1-16-3z' fill='%23FAF6F0'/%3E%3C/svg%3E" />
 </head>
 <body>
@@ -54,6 +54,7 @@
         <a href="#committee" class="nav-link" data-nav="committee">Committee</a>
         <a href="#events" class="nav-link" data-nav="events">Upcoming Events</a>
         <a href="#links" class="nav-link" data-nav="links">Helpful Links</a>
+        <a href="#trending" class="nav-link" data-nav="trending">Trending Ideas</a>
       </nav>
 
       <div class="header-actions">
@@ -78,6 +79,7 @@
         <a href="#committee" class="mobile-nav-link" data-nav="committee">Committee Members</a>
         <a href="#events" class="mobile-nav-link" data-nav="events">Upcoming Events</a>
         <a href="#links" class="mobile-nav-link" data-nav="links">Helpful Links</a>
+        <a href="#trending" class="mobile-nav-link" data-nav="trending">Trending Ideas</a>
         <a href="#payments" class="mobile-nav-link highlight" data-nav="payments">Donate / Join</a>
       </nav>
     </div>
@@ -535,6 +537,34 @@
       </div>
     </section>
 
+    <!-- ==================== TAB: TRENDING IDEAS ==================== -->
+    <section class="page-section" id="section-trending" data-section="trending" aria-label="Trending Ideas">
+      <div class="page-banner">
+        <div class="container">
+          <span class="kicker light">Weekly Curated Videos</span>
+          <h1>Trending Ideas</h1>
+          <p class="page-banner-sub">
+            Thought-provoking YouTube picks across Bengali &amp; Indian cooking, AI &amp; science, finance &amp; macroeconomics, geopolitics, and new movies &amp; series. Updated anytime via <code>data/trending.csv</code>.
+          </p>
+        </div>
+      </div>
+
+      <div class="container page-body">
+        <div class="filter-bar" role="tablist" aria-label="Filter trending videos by category" id="trending-filters">
+          <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true">All Categories</button>
+          <button type="button" class="filter-pill" data-filter="Bengali &amp; Indian Cooking" role="tab" aria-selected="false">Bengali &amp; Indian Cooking</button>
+          <button type="button" class="filter-pill" data-filter="AI &amp; Science" role="tab" aria-selected="false">AI &amp; Science</button>
+          <button type="button" class="filter-pill" data-filter="Finance &amp; Economy" role="tab" aria-selected="false">Finance &amp; Economy</button>
+          <button type="button" class="filter-pill" data-filter="Politics &amp; Geopolitics" role="tab" aria-selected="false">Politics &amp; Geopolitics</button>
+          <button type="button" class="filter-pill" data-filter="Movies &amp; Series" role="tab" aria-selected="false">Movies &amp; Series</button>
+        </div>
+
+        <div class="trending-sections" id="trending-container">
+          <!-- Populated dynamically from data/trending.csv -->
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== TAB 6: PAYMENT & MEMBERSHIP CENTER ==================== -->
     <section class="page-section" id="section-payments" data-section="payments" aria-label="Payments, Dues and Giving">
       <div class="page-banner payment-banner">
@@ -858,6 +888,7 @@
           <li><a href="#committee" data-nav="committee">Committee Members</a></li>
           <li><a href="#events" data-nav="events">Upcoming Events</a></li>
           <li><a href="#links" data-nav="links">Helpful Bengali Links</a></li>
+          <li><a href="#trending" data-nav="trending">Trending Ideas</a></li>
         </ul>
       </div>
 
@@ -949,7 +980,7 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="config.js?v=20261229b"></script>
-  <script src="app.js?v=20261229b"></script>
+  <script src="config.js?v=20261229c"></script>
+  <script src="app.js?v=20261229c"></script>
 </body>
 </html>
