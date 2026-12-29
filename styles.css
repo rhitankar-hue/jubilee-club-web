@@ -2992,3 +2992,34 @@ h1, h2, h3 {
     animation: none;
   }
 }
+
+/* ==================== JUBILEE OFFICIAL LOGO ==================== */
+.brand-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 4px;
+  border-radius: var(--radius-sm);
+}
+
+.brand-logo-img {
+  height: 54px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.footer-logo-img {
+  height: 44px;
+  width: auto;
+  background: #FAF6F0;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  object-fit: contain;
+}
+
+@media (max-width: 600px) {
+  .brand-logo-img {
+    height: 44px;
+  }
+}
