@@ -22,7 +22,14 @@
     contribAmount: 50,
     coverFees: false,
     lastReceipt: null,
-    activeModalEventId: null
+    activeModalEventId: null,
+    committeeData: [],
+    committeeFilter: "all",
+    committeeLoaded: false,
+    committeeError: "",
+    faqData: [],
+    faqLoaded: false,
+    faqError: ""
   };
 
   /* -------------------- Utilities -------------------- */
@@ -129,6 +136,10 @@
 
     // Close mobile menu
     closeMobileDrawer();
+
+    // Re-sync dynamic flat files when visiting their tabs
+    if (target === "committee") loadCommitteeFromCSV();
+    if (target === "about") loadFaqsFromTxt();
 
     if (options.scrollContact) {
       setTimeout(() => {
@@ -312,10 +323,151 @@
   }
 
   /* -------------------- Render: FAQ & Contact -------------------- */
+  /* -------------------- Data File Parsers (CSV & TXT) -------------------- */
+  function parseCSV(text) {
+    const rows = [];
+    let row = [];
+    let field = "";
+    let inQuotes = false;
+    const src = String(text || "").replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+
+    for (let i = 0; i < src.length; i++) {
+      const ch = src[i];
+      if (inQuotes) {
+        if (ch === '"') {
+          if (src[i + 1] === '"') {
+            field += '"';
+            i++;
+          } else {
+            inQuotes = false;
+          }
+        } else {
+          field += ch;
+        }
+      } else if (ch === '"') {
+        inQuotes = true;
+      } else if (ch === ",") {
+        row.push(field.trim());
+        field = "";
+      } else if (ch === "\n") {
+        row.push(field.trim());
+        field = "";
+        if (row.some((cell) => cell !== "")) rows.push(row);
+        row = [];
+      } else {
+        field += ch;
+      }
+    }
+    row.push(field.trim());
+    if (row.some((cell) => cell !== "")) rows.push(row);
+
+    if (rows.length < 2) return [];
+    const headers = rows[0].map((h) => h.toLowerCase().trim());
+    return rows.slice(1).map((cols) => {
+      const obj = {};
+      headers.forEach((h, idx) => {
+        obj[h] = cols[idx] !== undefined ? cols[idx].trim() : "";
+      });
+      return obj;
+    });
+  }
+
+  function parseFaqTxt(text) {
+    const src = String(text || "").replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+    const items = [];
+    let currentQ = "";
+    let currentA = "";
+    let mode = "";
+
+    const flush = () => {
+      if (currentQ.trim() && currentA.trim()) {
+        items.push({ q: currentQ.trim(), a: currentA.trim() });
+      }
+      currentQ = "";
+      currentA = "";
+      mode = "";
+    };
+
+    src.split("\n").forEach((rawLine) => {
+      const line = rawLine.trim();
+      if (!line || line === "---") {
+        if (currentQ && currentA) flush();
+        return;
+      }
+      if (/^Q:\s*/i.test(line)) {
+        if (currentQ && currentA) flush();
+        currentQ = line.replace(/^Q:\s*/i, "");
+        mode = "q";
+      } else if (/^A:\s*/i.test(line)) {
+        currentA = line.replace(/^A:\s*/i, "");
+        mode = "a";
+      } else if (mode === "q") {
+        currentQ += " " + line;
+      } else if (mode === "a") {
+        currentA += " " + line;
+      }
+    });
+    flush();
+    return items;
+  }
+
+  async function loadCommitteeFromCSV() {
+    const csvPath = CFG.dataSources?.committeeCsv || "data/committee.csv";
+    try {
+      const res = await fetch(`${csvPath}?t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const text = await res.text();
+      const parsed = parseCSV(text)
+        .filter((row) => row.name)
+        .map((row) => ({
+          name: row.name,
+          role: row.role || "Committee Member",
+          group: row.group || "Committee",
+          initials: row.initials || row.name.slice(0, 2),
+          photo: row.photo || "",
+          accent: row.accent || "crimson",
+          focus: row.focus || ""
+        }));
+      state.committeeData = parsed;
+      state.committeeLoaded = true;
+      state.committeeError = "";
+      renderCommittee(state.committeeFilter);
+    } catch (err) {
+      state.committeeLoaded = false;
+      state.committeeError = `Could not auto-load ${csvPath}. Browsers block reading local CSV files over file:// — serve this folder via HTTP (e.g. VS Code Live Server or GitHub Pages) to load updates automatically.`;
+      renderCommittee(state.committeeFilter);
+    }
+  }
+
+  async function loadFaqsFromTxt() {
+    const faqPath = CFG.dataSources?.faqTxt || "data/faq.txt";
+    try {
+      const res = await fetch(`${faqPath}?t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const text = await res.text();
+      state.faqData = parseFaqTxt(text);
+      state.faqLoaded = true;
+      state.faqError = "";
+      renderFaqs();
+    } catch (err) {
+      state.faqLoaded = false;
+      state.faqError = `Could not auto-load ${faqPath}. Browsers block reading local TXT files over file:// — serve this folder via HTTP (e.g. VS Code Live Server or GitHub Pages) to load updates automatically.`;
+      renderFaqs();
+    }
+  }
+
   function renderFaqs() {
     const container = $("#faq-accordion");
     if (!container) return;
-    container.innerHTML = CFG.faqs
+    if (!state.faqLoaded && state.faqError) {
+      container.innerHTML = `<div class="info-banner"><div class="info-banner-icon" aria-hidden="true">!</div><div><strong>Live FAQ file unavailable over <code>file://</code></strong><p>${escapeHTML(state.faqError)}</p></div></div>`;
+      return;
+    }
+    if (!state.faqData.length) {
+      container.innerHTML = `<p class="muted-small">Loading FAQs from <code>${escapeHTML(CFG.dataSources?.faqTxt || "data/faq.txt")}</code>…</p>`;
+      return;
+    }
+    container.innerHTML = state.faqData
       .map(
         (faq, idx) => `
         <details class="faq-item"${idx === 0 ? " open" : ""}>
@@ -349,7 +501,16 @@
   function renderCommittee(filter = "all") {
     const grid = $("#committee-grid");
     if (!grid) return;
-    const list = filter === "all" ? CFG.committee : CFG.committee.filter((m) => m.group === filter);
+    state.committeeFilter = filter;
+    if (!state.committeeLoaded && state.committeeError) {
+      grid.innerHTML = `<div class="info-banner" style="grid-column: 1 / -1;"><div class="info-banner-icon" aria-hidden="true">!</div><div><strong>Live committee CSV unavailable over <code>file://</code></strong><p>${escapeHTML(state.committeeError)}</p></div></div>`;
+      return;
+    }
+    if (!state.committeeData.length) {
+      grid.innerHTML = `<p class="muted-small" style="grid-column: 1 / -1;">Loading committee members from <code>${escapeHTML(CFG.dataSources?.committeeCsv || "data/committee.csv")}</code>…</p>`;
+      return;
+    }
+    const list = filter === "all" ? state.committeeData : state.committeeData.filter((m) => m.group === filter);
 
     grid.innerHTML = list
       .map((m) => {
@@ -928,5 +1089,7 @@
     initLinksInteractions();
     initPayments();
     initNavigation();
+    loadCommitteeFromCSV();
+    loadFaqsFromTxt();
   });
 })();
