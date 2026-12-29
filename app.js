@@ -11,7 +11,7 @@
     return;
   }
 
-  const VALID_SECTIONS = ["home", "about", "committee", "events", "links", "trending", "payments"];
+  const VALID_SECTIONS = ["home", "about", "committee", "events", "links", "payments"];
 
   const state = {
     activeSection: "home",
@@ -143,7 +143,7 @@
     // Re-sync dynamic flat files when visiting their tabs
     if (target === "committee") loadCommitteeFromCSV();
     if (target === "about") loadFaqsFromTxt();
-    if (target === "trending") loadTrendingFromCSV();
+    if (target === "links") loadTrendingFromCSV();
 
     if (options.scrollContact) {
       setTimeout(() => {
@@ -804,7 +804,44 @@
     });
   }
 
-  /* -------------------- Render: Trending Ideas (CSV) -------------------- */
+  /* -------------------- Render: Trending Ideas Side Panel & Player -------------------- */
+  function toYouTubeEmbedUrl(url) {
+    try {
+      const u = new URL(url);
+      if (u.hostname.includes("youtu.be")) {
+        const id = u.pathname.replace("/", "");
+        if (id) return `https://www.youtube-nocookie.com/embed/${id}?rel=0`;
+      }
+      if (u.searchParams.has("v")) {
+        return `https://www.youtube-nocookie.com/embed/${u.searchParams.get("v")}?rel=0`;
+      }
+      if (u.searchParams.has("search_query")) {
+        const q = encodeURIComponent(u.searchParams.get("search_query"));
+        return `https://www.youtube-nocookie.com/embed?listType=search&list=${q}`;
+      }
+    } catch {
+      // Fallback below
+    }
+    return "about:blank";
+  }
+
+  function playTrendingVideo(idx) {
+    const item = state.trendingData[idx];
+    if (!item) return;
+    const iframe = $("#trending-iframe");
+    if (iframe) iframe.src = toYouTubeEmbedUrl(item.url);
+    const titleEl = $("#trending-np-title");
+    if (titleEl) titleEl.textContent = item.title;
+    const chanEl = $("#trending-np-channel");
+    if (chanEl) chanEl.textContent = `${item.channel || "YouTube"}${item.duration ? " · " + item.duration : ""}`;
+    const extEl = $("#trending-np-ext");
+    if (extEl) extEl.href = item.url;
+
+    $$(".trending-mini-card").forEach((el) => {
+      el.classList.toggle("active", Number(el.dataset.videoIdx) === idx);
+    });
+  }
+
   async function loadTrendingFromCSV() {
     const csvPath = CFG.dataSources?.trendingCsv || "data/trending.csv";
     try {
@@ -813,10 +850,13 @@
       const text = await res.text();
       state.trendingData = parseCSV(text).filter((row) => row.title && row.url);
       renderTrending(state.trendingFilter);
+      if (state.trendingData.length > 0 && $("#trending-iframe")?.src === "about:blank") {
+        playTrendingVideo(0);
+      }
     } catch (err) {
       const container = $("#trending-container");
       if (container) {
-        container.innerHTML = `<div class="info-banner"><div class="info-banner-icon" aria-hidden="true">!</div><div><strong>Unable to load <code>${escapeHTML(csvPath)}</code></strong><p>Serve this site over HTTP (e.g., <code>start-server.bat</code> or GitHub Pages) to load curated video picks from CSV.</p></div></div>`;
+        container.innerHTML = `<p class="trending-panel-error">Serve over HTTP (<code>start-server.bat</code> or GitHub Pages) to load <code>${escapeHTML(csvPath)}</code>.</p>`;
       }
     }
   }
@@ -825,50 +865,30 @@
     const container = $("#trending-container");
     if (!container) return;
     state.trendingFilter = filter;
-    const rows = filter === "all"
-      ? state.trendingData
-      : state.trendingData.filter((r) => r.category === filter);
+    const indexed = state.trendingData
+      .map((row, idx) => ({ row, idx }))
+      .filter(({ row }) => filter === "all" || row.category === filter);
 
-    if (!rows.length) {
-      container.innerHTML = `<p class="muted-small">Loading curated videos from <code>data/trending.csv</code>…</p>`;
+    if (!indexed.length) {
+      container.innerHTML = `<p class="trending-panel-error">No videos in this category yet.</p>`;
       return;
     }
 
-    const grouped = {};
-    rows.forEach((row) => {
-      const cat = row.category || "Featured";
-      if (!grouped[cat]) grouped[cat] = [];
-      grouped[cat].push(row);
-    });
-
-    container.innerHTML = Object.entries(grouped)
+    container.innerHTML = indexed
       .map(
-        ([category, items]) => `
-        <div class="trending-group">
-          <div class="trending-group-header">
-            <h2>${escapeHTML(category)}</h2>
-            <span class="trending-count">${items.length} pick${items.length === 1 ? "" : "s"}</span>
+        ({ row: v, idx }) => `
+        <article class="trending-mini-card" tabindex="0" role="button" data-video-idx="${idx}" aria-label="Play ${escapeHTML(v.title)}">
+          <div class="trending-meta-top">
+            <span class="trending-panel-cat">${escapeHTML(v.category || "Video")}</span>
+            <span class="trending-panel-dur">${escapeHTML(v.duration || "")}</span>
           </div>
-          <div class="trending-grid">
-            ${items
-              .map(
-                (v) => `
-              <article class="trending-card">
-                <div class="trending-meta-top">
-                  <span class="trending-channel">${escapeHTML(v.channel || "YouTube")}</span>
-                  <span class="trending-duration">${escapeHTML(v.duration || "")}</span>
-                </div>
-                <h3>${escapeHTML(v.title)}</h3>
-                <p class="trending-summary">${escapeHTML(v.summary || "")}</p>
-                <div class="trending-footer">
-                  <span class="trending-date">${escapeHTML(v.date || "")}</span>
-                  <a href="${escapeHTML(v.url)}" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
-                </div>
-              </article>`
-              )
-              .join("")}
+          <h3>${escapeHTML(v.title)}</h3>
+          <p>${escapeHTML(v.summary || "")}</p>
+          <div class="trending-mini-footer">
+            <span>${escapeHTML(v.channel || "YouTube")}${v.date ? " · " + escapeHTML(v.date) : ""}</span>
+            <span class="trending-play-pill">▶ Play</span>
           </div>
-        </div>`
+        </article>`
       )
       .join("");
   }
@@ -883,6 +903,21 @@
         p.setAttribute("aria-selected", String(p === btn));
       });
       renderTrending(btn.dataset.filter);
+    });
+
+    const list = $("#trending-container");
+    list?.addEventListener("click", (e) => {
+      const card = e.target.closest("[data-video-idx]");
+      if (card) playTrendingVideo(Number(card.dataset.videoIdx));
+    });
+    list?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        const card = e.target.closest("[data-video-idx]");
+        if (card) {
+          e.preventDefault();
+          playTrendingVideo(Number(card.dataset.videoIdx));
+        }
+      }
     });
   }
 
