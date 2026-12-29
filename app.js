@@ -29,7 +29,8 @@
     committeeError: "",
     faqData: [],
     faqLoaded: false,
-    faqError: ""
+    faqError: "",
+    reelData: []
   };
 
   /* -------------------- Utilities -------------------- */
@@ -220,14 +221,12 @@
   }
 
   /* -------------------- Render: Artistic Home Movie Reel -------------------- */
-  function renderHeroReel() {
+  function renderHeroReelFrames(photos) {
     const track = $("#film-reel-track");
-    const viewport = $("#film-reel-viewport");
-    const toggleBtn = $("#reel-toggle-btn");
-    if (!track || !Array.isArray(CFG.reelPhotos) || CFG.reelPhotos.length === 0) return;
+    if (!track || !Array.isArray(photos) || photos.length === 0) return;
 
     const buildFrames = (isClone) =>
-      CFG.reelPhotos
+      photos
         .map(
           (photo, idx) => `
           <figure class="film-frame"${isClone ? ' aria-hidden="true"' : ` tabindex="0" role="button" data-reel-idx="${idx}" aria-label="Enlarge photo: ${escapeHTML(photo.caption)}"`}>
@@ -244,9 +243,38 @@
 
     // Render twice for a seamless infinite vertical/horizontal marquee loop
     track.innerHTML = buildFrames(false) + buildFrames(true);
+  }
+
+  async function loadReelFromCSV() {
+    const csvPath = CFG.dataSources?.reelCsv || "data/reel.csv";
+    try {
+      const res = await fetch(`${csvPath}?t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const text = await res.text();
+      const parsed = parseCSV(text)
+        .filter((row) => row.src)
+        .map((row, idx) => ({
+          src: row.src,
+          caption: row.caption || "Jubilee Club Moment",
+          frame: row.frame || String(idx + 1).padStart(2, "0")
+        }));
+      if (parsed.length > 0) {
+        state.reelData = parsed;
+        renderHeroReelFrames(parsed);
+      }
+    } catch (err) {
+      console.info("Could not load reel CSV:", err.message);
+    }
+  }
+
+  function renderHeroReel() {
+    const track = $("#film-reel-track");
+    const viewport = $("#film-reel-viewport");
+    const toggleBtn = $("#reel-toggle-btn");
+    if (!track) return;
 
     const openLightbox = (idx) => {
-      const item = CFG.reelPhotos[idx];
+      const item = state.reelData[idx];
       if (!item) return;
       const box = $("#reel-lightbox");
       $("#reel-lightbox-img").src = item.src;
@@ -1091,5 +1119,6 @@
     initNavigation();
     loadCommitteeFromCSV();
     loadFaqsFromTxt();
+    loadReelFromCSV();
   });
 })();
