@@ -32,11 +32,11 @@ No build step or framework is required — open `index.html` directly in a brows
 
 ## Updating Content & Live Payments
 
-All routine updates live in **`config.js`**:
-- **Event dates, venues & pricing:** Edit `JUBILEE_CONFIG.events`.
-- **Committee roster & photos:** Edit `JUBILEE_CONFIG.committee`.
-- **Home movie reel:** Edit `JUBILEE_CONFIG.reelPhotos`.
-- **Live payment links:** Paste real Stripe Payment Links, PayPal.me URL, Venmo handle, or bank-exported Zelle QR image path into `JUBILEE_CONFIG.payments`.
+- **Committee roster & photos:** Edit [`data/committee.csv`](data/committee.csv) (`name,role,group,initials,photo,accent,focus`). Whoever is listed in the CSV is rendered automatically on the **Committee** tab.
+- **FAQs:** Edit [`data/faq.txt`](data/faq.txt) using simple `Q:` / `A:` blocks separated by blank lines.
+- **Event dates, venues & pricing:** Edit `JUBILEE_CONFIG.events` in `config.js`.
+- **Home movie reel:** Edit `JUBILEE_CONFIG.reelPhotos` in `config.js`.
+- **Live payment links:** Paste real Stripe Payment Links, PayPal.me URL, Venmo handle, or bank-exported Zelle QR image path into `JUBILEE_CONFIG.payments` in `config.js`.
 
 > **Note:** Never commit private API keys, Stripe secret keys, or banking credentials to this repository. Static frontend code should only hold public payment links (such as `https://buy.stripe.com/...`).
 
