@@ -11,7 +11,7 @@
     return;
   }
 
-  const VALID_SECTIONS = ["home", "about", "committee", "events", "links", "payments"];
+  const VALID_SECTIONS = ["home", "about", "committee", "events", "links", "trending", "payments"];
 
   const state = {
     activeSection: "home",
@@ -30,7 +30,9 @@
     faqData: [],
     faqLoaded: false,
     faqError: "",
-    reelData: []
+    reelData: [],
+    trendingData: [],
+    trendingFilter: "all"
   };
 
   /* -------------------- Utilities -------------------- */
@@ -141,6 +143,7 @@
     // Re-sync dynamic flat files when visiting their tabs
     if (target === "committee") loadCommitteeFromCSV();
     if (target === "about") loadFaqsFromTxt();
+    if (target === "trending") loadTrendingFromCSV();
 
     if (options.scrollContact) {
       setTimeout(() => {
@@ -801,6 +804,88 @@
     });
   }
 
+  /* -------------------- Render: Trending Ideas (CSV) -------------------- */
+  async function loadTrendingFromCSV() {
+    const csvPath = CFG.dataSources?.trendingCsv || "data/trending.csv";
+    try {
+      const res = await fetch(`${csvPath}?t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const text = await res.text();
+      state.trendingData = parseCSV(text).filter((row) => row.title && row.url);
+      renderTrending(state.trendingFilter);
+    } catch (err) {
+      const container = $("#trending-container");
+      if (container) {
+        container.innerHTML = `<div class="info-banner"><div class="info-banner-icon" aria-hidden="true">!</div><div><strong>Unable to load <code>${escapeHTML(csvPath)}</code></strong><p>Serve this site over HTTP (e.g., <code>start-server.bat</code> or GitHub Pages) to load curated video picks from CSV.</p></div></div>`;
+      }
+    }
+  }
+
+  function renderTrending(filter = "all") {
+    const container = $("#trending-container");
+    if (!container) return;
+    state.trendingFilter = filter;
+    const rows = filter === "all"
+      ? state.trendingData
+      : state.trendingData.filter((r) => r.category === filter);
+
+    if (!rows.length) {
+      container.innerHTML = `<p class="muted-small">Loading curated videos from <code>data/trending.csv</code>…</p>`;
+      return;
+    }
+
+    const grouped = {};
+    rows.forEach((row) => {
+      const cat = row.category || "Featured";
+      if (!grouped[cat]) grouped[cat] = [];
+      grouped[cat].push(row);
+    });
+
+    container.innerHTML = Object.entries(grouped)
+      .map(
+        ([category, items]) => `
+        <div class="trending-group">
+          <div class="trending-group-header">
+            <h2>${escapeHTML(category)}</h2>
+            <span class="trending-count">${items.length} pick${items.length === 1 ? "" : "s"}</span>
+          </div>
+          <div class="trending-grid">
+            ${items
+              .map(
+                (v) => `
+              <article class="trending-card">
+                <div class="trending-meta-top">
+                  <span class="trending-channel">${escapeHTML(v.channel || "YouTube")}</span>
+                  <span class="trending-duration">${escapeHTML(v.duration || "")}</span>
+                </div>
+                <h3>${escapeHTML(v.title)}</h3>
+                <p class="trending-summary">${escapeHTML(v.summary || "")}</p>
+                <div class="trending-footer">
+                  <span class="trending-date">${escapeHTML(v.date || "")}</span>
+                  <a href="${escapeHTML(v.url)}" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+                </div>
+              </article>`
+              )
+              .join("")}
+          </div>
+        </div>`
+      )
+      .join("");
+  }
+
+  function initTrendingFilters() {
+    const bar = $("#trending-filters");
+    bar?.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-pill");
+      if (!btn) return;
+      $$(".filter-pill", bar).forEach((p) => {
+        p.classList.toggle("active", p === btn);
+        p.setAttribute("aria-selected", String(p === btn));
+      });
+      renderTrending(btn.dataset.filter);
+    });
+  }
+
   /* -------------------- Payment Infrastructure -------------------- */
   function populateEventSelect() {
     const select = $("#event-select");
@@ -1175,10 +1260,12 @@
     initEventsInteractions();
     renderLinks();
     initLinksInteractions();
+    initTrendingFilters();
     initPayments();
     initNavigation();
     loadCommitteeFromCSV();
     loadFaqsFromTxt();
     loadReelFromCSV();
+    loadTrendingFromCSV();
   });
 })();
