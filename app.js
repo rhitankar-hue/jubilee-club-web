@@ -271,7 +271,7 @@
     const track = $("#film-reel-track");
     const viewport = $("#film-reel-viewport");
     const toggleBtn = $("#reel-toggle-btn");
-    if (!track) return;
+    if (!track || !viewport) return;
 
     const openLightbox = (idx) => {
       const item = state.reelData[idx];
@@ -299,11 +299,71 @@
       }
     });
 
+    // Hybrid seamless auto-scroll + manual touch/wheel scrolling
+    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let userPaused = false;
+    let hoverPaused = false;
+    let touchPaused = false;
+    let resumeTimer = null;
+    let lastTime = performance.now();
+    const speedPxPerSec = 34;
+
+    const isHorizontal = () => window.matchMedia("(max-width: 980px)").matches;
+
+    const step = (now) => {
+      const dt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000));
+      lastTime = now;
+
+      if (!reducedMotion && !userPaused && !hoverPaused && !touchPaused && state.reelData.length > 0) {
+        if (isHorizontal()) {
+          const half = track.scrollWidth / 2;
+          if (half > 0) {
+            viewport.scrollLeft += speedPxPerSec * dt;
+            if (viewport.scrollLeft >= half) viewport.scrollLeft -= half;
+          }
+        } else {
+          const half = track.scrollHeight / 2;
+          if (half > 0) {
+            viewport.scrollTop += speedPxPerSec * dt;
+            if (viewport.scrollTop >= half) viewport.scrollTop -= half;
+          }
+        }
+      }
+      requestAnimationFrame(step);
+    };
+
+    requestAnimationFrame(step);
+
+    // Pause on hover (desktop)
+    viewport.addEventListener("mouseenter", () => { hoverPaused = true; });
+    viewport.addEventListener("mouseleave", () => { hoverPaused = false; });
+
+    // Pause while touching/swiping (mobile), resume smoothly after 2s
+    const pauseForTouch = () => {
+      touchPaused = true;
+      clearTimeout(resumeTimer);
+    };
+    const resumeAfterTouch = () => {
+      clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(() => { touchPaused = false; }, 2000);
+    };
+    viewport.addEventListener("touchstart", pauseForTouch, { passive: true });
+    viewport.addEventListener("touchend", resumeAfterTouch, { passive: true });
+    viewport.addEventListener("touchcancel", resumeAfterTouch, { passive: true });
+    viewport.addEventListener("pointerdown", pauseForTouch, { passive: true });
+    viewport.addEventListener("pointerup", resumeAfterTouch, { passive: true });
+    viewport.addEventListener("wheel", () => {
+      pauseForTouch();
+      resumeAfterTouch();
+    }, { passive: true });
+
+    // Manual Play/Pause button
     toggleBtn?.addEventListener("click", () => {
-      const paused = viewport.classList.toggle("is-paused");
-      toggleBtn.setAttribute("aria-pressed", String(paused));
-      toggleBtn.setAttribute("aria-label", paused ? "Play photo reel" : "Pause photo reel");
-      toggleBtn.textContent = paused ? "▶" : "⏸";
+      userPaused = !userPaused;
+      viewport.classList.toggle("is-paused", userPaused);
+      toggleBtn.setAttribute("aria-pressed", String(userPaused));
+      toggleBtn.setAttribute("aria-label", userPaused ? "Play photo reel" : "Pause photo reel");
+      toggleBtn.textContent = userPaused ? "▶" : "⏸";
     });
   }
 
