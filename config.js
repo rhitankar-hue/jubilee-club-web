@@ -76,7 +76,8 @@ window.JUBILEE_CONFIG = {
    */
   dataSources: {
     committeeCsv: "data/committee.csv",
-    faqTxt: "data/faq.txt"
+    faqTxt: "data/faq.txt",
+    reelCsv: "data/reel.csv"
   },
 
   /**
@@ -335,16 +336,6 @@ window.JUBILEE_CONFIG = {
 
   /**
    * Home Page Artistic Movie Reel Photos
-   * Authentic community moments from jubileeclub.org
+   * Loaded dynamically from dataSources.reelCsv (data/reel.csv).
    */
-  reelPhotos: [
-    { src: "assets/reel/reel-04.jpg", caption: "Classical Dance · Stage", frame: "01" },
-    { src: "assets/reel/reel-03.jpg", caption: "Basanti Sarees by the Lake", frame: "02" },
-    { src: "assets/reel/reel-06.jpg", caption: "Evening Aarti & Pujo", frame: "03" },
-    { src: "assets/reel/reel-01.jpg", caption: "Cultural Duet Performance", frame: "04" },
-    { src: "assets/reel/reel-09.jpg", caption: "Saraswati Pujo Gathering", frame: "05" },
-    { src: "assets/reel/reel-05.jpg", caption: "Jubilee Club Stage Ensemble", frame: "06" },
-    { src: "assets/reel/reel-07.jpg", caption: "Community Drama Night", frame: "07" },
-    { src: "assets/reel/reel-08.jpg", caption: "Festival Choir & Friends", frame: "08" }
-  ]
 };
