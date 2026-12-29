@@ -77,7 +77,8 @@ window.JUBILEE_CONFIG = {
   dataSources: {
     committeeCsv: "data/committee.csv",
     faqTxt: "data/faq.txt",
-    reelCsv: "data/reel.csv"
+    reelCsv: "data/reel.csv",
+    trendingCsv: "data/trending.csv"
   },
 
   /**
