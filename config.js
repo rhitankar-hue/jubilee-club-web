@@ -69,102 +69,15 @@ window.JUBILEE_CONFIG = {
   },
 
   /**
-   * Leadership & Committee Directory
-   * Names & groups sourced from jubileeclub.org.
-   * Add last names, years, or photos anytime.
+   * External Flat-File Data Sources (Single Source of Truth)
+   * -------------------------------------------------------
+   * Committee members and FAQs are loaded dynamically from these files.
+   * Edit data/committee.csv or data/faq.txt to add, remove, or update entries.
    */
-  committee: [
-    {
-      name: "Keya",
-      role: "Board Member",
-      group: "Board",
-      initials: "K",
-      photo: "assets/committee/keya.jpg",
-      accent: "gold",
-      focus: "Governance, long-term vision, and 501(c)(7) stewardship."
-    },
-    {
-      name: "Papia",
-      role: "Committee Member",
-      group: "Committee",
-      initials: "P",
-      photo: "assets/committee/papia.jpg",
-      accent: "crimson",
-      focus: "Community coordination, cultural programming, and hospitality."
-    },
-    {
-      name: "Saibal",
-      role: "Committee Member",
-      group: "Committee",
-      initials: "S",
-      photo: "assets/committee/saibal.jpg",
-      accent: "terracotta",
-      focus: "Member engagement, event operations, and logistics."
-    },
-    {
-      name: "Chitralekha",
-      role: "Committee Member",
-      group: "Committee",
-      initials: "C",
-      photo: "assets/committee/chitralekha.jpg",
-      accent: "crimson",
-      focus: "Cultural showcases, outreach, and family activities."
-    },
-    {
-      name: "Rhitankar",
-      role: "Committee Member",
-      group: "Committee",
-      initials: "R",
-      photo: "assets/committee/rhitankar.jpg",
-      accent: "indigo",
-      focus: "Digital outreach, planning, and recreational events."
-    },
-    {
-      name: "Manab",
-      role: "Committee Member",
-      group: "Committee",
-      initials: "M",
-      photo: "assets/committee/manab.jpg",
-      accent: "terracotta",
-      focus: "Outdoor trips, venue coordination, and club activities."
-    },
-    {
-      name: "Priya",
-      role: "Committee Member",
-      group: "Committee",
-      initials: "Pr",
-      photo: "assets/committee/priya.jpg",
-      accent: "gold",
-      focus: "Hospitality, registrations, and community communications."
-    },
-    {
-      name: "Chandrani",
-      role: "Pujo Sub-Committee",
-      group: "Pujo Sub-Committee",
-      initials: "Ch",
-      photo: "assets/committee/chandrani.jpg",
-      accent: "marigold",
-      focus: "Kali Pujo rituals, stage decor, and prasad coordination."
-    },
-    {
-      name: "Mousumi",
-      role: "Pujo Sub-Committee",
-      group: "Pujo Sub-Committee",
-      initials: "Mo",
-      photo: "assets/committee/mousumi.jpg",
-      accent: "marigold",
-      focus: "Festive dining, bhog planning, and guest welcome."
-    },
-    {
-      name: "Monomita",
-      role: "Pujo Sub-Committee",
-      group: "Pujo Sub-Committee",
-      initials: "Mn",
-      photo: "assets/committee/monomita.jpg",
-      accent: "marigold",
-      focus: "Cultural evening programs, performers, and Diwali lights."
-    }
-  ],
+  dataSources: {
+    committeeCsv: "data/committee.csv",
+    faqTxt: "data/faq.txt"
+  },
 
   /**
    * Club Calendar & Signature Events
@@ -433,31 +346,5 @@ window.JUBILEE_CONFIG = {
     { src: "assets/reel/reel-05.jpg", caption: "Jubilee Club Stage Ensemble", frame: "06" },
     { src: "assets/reel/reel-07.jpg", caption: "Community Drama Night", frame: "07" },
     { src: "assets/reel/reel-08.jpg", caption: "Festival Choir & Friends", frame: "08" }
-  ],
-
-  /**
-   * Frequently Asked Questions (About & Membership)
-   */
-  faqs: [
-    {
-      q: "Who can join Jubilee Club?",
-      a: "Jubilee Club is a limited-membership regional social organization serving individuals and families in the Greater Philadelphia area who share a love for Bengali culture, friendship, sports, and community gatherings. Reach out to jubileeclubphila@gmail.com to inquire about joining."
-    },
-    {
-      q: "How much is annual membership and what does it include?",
-      a: "Annual membership is $25 per member per year. Active members receive complimentary admission to our Annual Club Picnic, discounted rates on signature cultural events, priority ticketing, and access to member-exclusive outings like our Camping / Glamping Trip."
-    },
-    {
-      q: "What is the best way to send money for events or membership?",
-      a: "For zero-fee processing, we encourage sending event registrations and contributions via Zelle to JubileeClubPhila@gmail.com. Include your name, number of adults and kids, and meal preference (e.g., vegetarian count) in the memo field. Card / Apple Pay / PayPal links can also be enabled directly through our Payments tab."
-    },
-    {
-      q: "Are Jubilee Club dues or contributions tax-deductible?",
-      a: "Jubilee Club is registered with the IRS as a 501(c)(7) tax-exempt social club—not a 501(c)(3) public charity. Under IRS rules, dues, event tickets, and voluntary contributions to a 501(c)(7) club are generally not deductible as charitable contributions."
-    },
-    {
-      q: "How can I volunteer for Pujo or cultural events?",
-      a: "We warmly welcome volunteers for stage performances, bhog & dining prep, photography, decor, and logistics! Send a quick note via the Contact form on the About Us tab or email jubileeclubphila@gmail.com."
-    }
   ]
 };
