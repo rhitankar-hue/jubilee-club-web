@@ -2997,29 +2997,37 @@ h1, h2, h3 {
 .brand-logo-wrap {
   display: inline-flex;
   align-items: center;
-  padding: 2px 4px;
+  justify-content: center;
+  padding: 2px;
   border-radius: var(--radius-sm);
 }
 
 .brand-logo-img {
-  height: 54px;
+  height: 52px;
   width: auto;
   display: block;
   object-fit: contain;
   mix-blend-mode: multiply;
+  filter: contrast(1.08) saturate(1.15);
+  transition: transform 0.25s ease;
+}
+
+.brand:hover .brand-logo-img {
+  transform: scale(1.06);
 }
 
 .footer-logo-img {
-  height: 44px;
+  height: 46px;
   width: auto;
   background: #FAF6F0;
-  padding: 4px 8px;
+  padding: 5px 8px;
   border-radius: var(--radius-sm);
   object-fit: contain;
+  filter: contrast(1.08) saturate(1.15);
 }
 
 @media (max-width: 600px) {
   .brand-logo-img {
-    height: 44px;
+    height: 42px;
   }
 }
