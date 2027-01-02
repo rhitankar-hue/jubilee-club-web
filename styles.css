@@ -3404,3 +3404,174 @@ h1, h2, h3 {
     max-height: none;
   }
 }
+
+/* ==================== BOOTSTRAP 5.3 HARMONIZATION & RESPONSIVE POLISH ==================== */
+html, body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+/* Preserve Jubilee Club custom container & typography above Bootstrap reboot */
+.container {
+  width: min(100% - 2rem, var(--container-max));
+  max-width: var(--container-max);
+  padding-inline: 0;
+  margin-inline: auto;
+}
+
+.site-header a,
+.site-footer a,
+.nav-link,
+.mobile-nav-link,
+.access-card,
+.link-card {
+  text-decoration: none;
+}
+
+/* Keep Bootstrap's .btn defaults aligned with Jubilee pill buttons */
+.btn {
+  --bs-btn-border-radius: var(--radius-pill);
+}
+
+/* Fluid typography & modern viewport height for phones with browser toolbars */
+.hero {
+  min-height: clamp(500px, 78dvh, 740px);
+}
+
+.hero-title {
+  font-size: clamp(2rem, 5.2vw, 4.75rem);
+}
+
+.hero-lead {
+  font-size: clamp(0.96rem, 1.4vw, 1.16rem);
+}
+
+/* Safe-area support for iOS/Android notched devices */
+.site-header {
+  padding-inline: env(safe-area-inset-left, 0) env(safe-area-inset-right, 0);
+}
+
+.site-footer {
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+/* Bootstrap 5.3 responsive breakpoints */
+/* lg (< 992px) */
+@media (max-width: 991.98px) {
+  .container {
+    width: min(100% - 1.75rem, var(--container-max));
+  }
+
+  .payment-layout,
+  .split-feature,
+  .membership-showcase,
+  .about-grid-bottom {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .pay-sidebar {
+    position: static;
+  }
+}
+
+/* md (< 768px) */
+@media (max-width: 767.98px) {
+  .container {
+    width: min(100% - 1.5rem, var(--container-max));
+  }
+
+  .home-section,
+  .band-warm {
+    padding: 3rem 0;
+  }
+
+  .page-banner {
+    padding: 2.5rem 0 2.2rem;
+  }
+
+  .page-body {
+    padding: 2.2rem 0 3.25rem;
+  }
+
+  .events-grid,
+  .about-pillars {
+    grid-template-columns: 1fr;
+  }
+
+  .committee-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
+  }
+
+  .member-card {
+    padding: 1.25rem 0.9rem;
+  }
+
+  .member-avatar,
+  .monogram {
+    width: 92px;
+    height: 92px;
+  }
+
+  .modal-card {
+    width: min(100%, 96vw);
+    max-height: 92dvh;
+  }
+
+  .video-player-wrap {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* sm (< 576px) */
+@media (max-width: 575.98px) {
+  .container {
+    width: min(100% - 1.25rem, var(--container-max));
+  }
+
+  .top-ribbon {
+    font-size: 0.76rem;
+  }
+
+  .brand-title {
+    font-size: 1.32rem;
+  }
+
+  .brand-logo-img {
+    height: 38px;
+  }
+
+  .committee-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .links-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-bar {
+    gap: 0.4rem;
+  }
+
+  .filter-pill {
+    padding: 0.42rem 0.85rem;
+    font-size: 0.8rem;
+  }
+
+  .search-box {
+    min-width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    padding: 2.5rem 0 2rem;
+  }
+
+  .footer-bottom-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
