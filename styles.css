@@ -3407,8 +3407,16 @@ h1, h2, h3 {
 
 /* ==================== BOOTSTRAP 5.3 HARMONIZATION & RESPONSIVE POLISH ==================== */
 html, body {
-  overflow-x: clip;
   max-width: 100%;
+}
+
+/* Allow long words, emails, and buttons to wrap cleanly instead of clipping */
+p, h1, h2, h3, h4, li, a, strong, span, code {
+  overflow-wrap: break-word;
+}
+
+.btn {
+  white-space: normal;
 }
 
 /* Preserve Jubilee Club custom container & typography above Bootstrap reboot */
@@ -3531,15 +3539,51 @@ html, body {
   }
 
   .top-ribbon {
-    font-size: 0.76rem;
+    font-size: 0.72rem;
+  }
+
+  .top-ribbon-inner {
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.45rem 0;
+  }
+
+  .ribbon-link {
+    white-space: normal;
   }
 
   .brand-title {
-    font-size: 1.32rem;
+    font-size: 1.25rem;
+  }
+
+  .brand-sub {
+    font-size: 0.68rem;
   }
 
   .brand-logo-img {
-    height: 38px;
+    height: 36px;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.74rem;
+    padding: 0.32rem 0.7rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-title {
+    font-size: clamp(1.85rem, 7.5vw, 2.5rem);
+  }
+
+  .hero-lead {
+    font-size: 0.92rem;
+  }
+
+  .events-toolbar,
+  .links-toolbar,
+  .copy-field,
+  .trending-footer {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .committee-grid {
