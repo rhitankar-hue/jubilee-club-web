@@ -303,13 +303,15 @@
     });
 
     // Hybrid seamless auto-scroll + manual touch/wheel scrolling
+    // Use a float accumulator so sub-pixel increments (< 1px/frame) never floor to 0 on mobile browsers
     const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let userPaused = false;
     let hoverPaused = false;
     let touchPaused = false;
     let resumeTimer = null;
     let lastTime = performance.now();
-    const speedPxPerSec = 34;
+    let scrollPos = 0;
+    const speedPxPerSec = 38;
 
     const isHorizontal = () => window.matchMedia("(max-width: 980px)").matches;
 
@@ -321,14 +323,16 @@
         if (isHorizontal()) {
           const half = track.scrollWidth / 2;
           if (half > 0) {
-            viewport.scrollLeft += speedPxPerSec * dt;
-            if (viewport.scrollLeft >= half) viewport.scrollLeft -= half;
+            scrollPos += speedPxPerSec * dt;
+            if (scrollPos >= half) scrollPos -= half;
+            viewport.scrollLeft = scrollPos;
           }
         } else {
           const half = track.scrollHeight / 2;
           if (half > 0) {
-            viewport.scrollTop += speedPxPerSec * dt;
-            if (viewport.scrollTop >= half) viewport.scrollTop -= half;
+            scrollPos += speedPxPerSec * dt;
+            if (scrollPos >= half) scrollPos -= half;
+            viewport.scrollTop = scrollPos;
           }
         }
       }
@@ -341,14 +345,17 @@
     viewport.addEventListener("mouseenter", () => { hoverPaused = true; });
     viewport.addEventListener("mouseleave", () => { hoverPaused = false; });
 
-    // Pause while touching/swiping (mobile), resume smoothly after 2s
+    // Pause while touching/swiping (mobile), resume smoothly after 2s from user's new position
     const pauseForTouch = () => {
       touchPaused = true;
       clearTimeout(resumeTimer);
     };
     const resumeAfterTouch = () => {
       clearTimeout(resumeTimer);
-      resumeTimer = setTimeout(() => { touchPaused = false; }, 2000);
+      resumeTimer = setTimeout(() => {
+        scrollPos = isHorizontal() ? viewport.scrollLeft : viewport.scrollTop;
+        touchPaused = false;
+      }, 2000);
     };
     viewport.addEventListener("touchstart", pauseForTouch, { passive: true });
     viewport.addEventListener("touchend", resumeAfterTouch, { passive: true });
